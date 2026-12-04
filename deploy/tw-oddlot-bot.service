@@ -1,0 +1,16 @@
+[Unit]
+Description=TW odd-lot notification bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/tw_oddlot_bot
+ExecStart=/home/ubuntu/tw_oddlot_bot/.venv/bin/python main.py
+Restart=always
+RestartSec=20
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

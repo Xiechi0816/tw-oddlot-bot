@@ -1,0 +1,138 @@
+[run]
+mode = "sim"
+live_ladder = "A"
+sim_ladders = ["A", "B"]
+notify_sim_ladder = "A"
+
+[capital]
+total = 50000
+per_position = 10000
+max_positions = 5
+circuit_breaker = -5000
+
+[entry]
+ma_long = 60
+ma_mid = 20
+band_pct = 0.02
+rsi_period = 14
+rsi_min = 40
+rsi_max = 65
+liquidity_days = 20
+min_oddlot_value = 500000
+min_value_proxy = 500000000
+max_spread_pct = 0.01
+stock_slots = 7
+etf_slots = 3
+backfill_calendar_days = 760
+
+[exit]
+warn_pct = 0.01
+stop_resend_minutes = 15
+stop_max_sends = 3
+final_reminder = "13:20"
+ma_exit = 10
+rsi_hot = 70
+rsi_drop = 5
+vol_shrink = 0.7
+suggest_min_flags = 2
+
+[[ladder.B.stock]]
+trigger = 0.04
+kind = "fixed"
+value = 0.01
+
+[[ladder.B.stock]]
+trigger = 0.07
+kind = "fixed"
+value = 0.04
+
+[[ladder.B.stock]]
+trigger = 0.10
+kind = "trail"
+value = 0.04
+
+[[ladder.B.etf]]
+trigger = 0.03
+kind = "fixed"
+value = 0.005
+
+[[ladder.B.etf]]
+trigger = 0.05
+kind = "fixed"
+value = 0.03
+
+[[ladder.B.etf]]
+trigger = 0.07
+kind = "trail"
+value = 0.03
+
+[exit_profile.A]
+mode = "trend"
+atr_period = 14
+atr_mult = 3.0
+min_stop_pct = 0.04
+max_stop_pct = 0.10
+be_trigger = 0.10
+be_lock = 0.01
+trail_activate = 0.10
+ma_buffer = 0.01
+time_exit_days = 60
+
+[exit_profile.B]
+mode = "trend"
+ignore_market_filter = true
+atr_period = 14
+atr_mult = 3.0
+min_stop_pct = 0.04
+max_stop_pct = 0.10
+be_trigger = 0.10
+be_lock = 0.01
+trail_activate = 0.10
+ma_buffer = 0.01
+time_exit_days = 60
+
+[market_filter]
+enabled = true
+symbol = "0050"
+ma = 60
+
+[initial_stop]
+stock = 0.06
+etf = 0.04
+
+[fees]
+fee_rate = 0.001425
+discount = 1.0
+fee_min = 20
+tax_stock = 0.003
+tax_etf = 0.001
+
+[schedule]
+premarket = "08:40"
+market_open = "09:00"
+market_close = "13:30"
+poll_seconds = 30
+daily_report = "13:35"
+weekly_report = "13:40"
+weekly_weekday = 4
+screening = "18:00"
+exdiv_notice = "18:30"
+news_poll_minutes = 10
+
+[market]
+provider = "fugle"
+fallback_provider = "mis"
+index_symbol = "IX0001"
+market_drop_pct = -0.02
+request_gap_seconds = 0.4
+max_consecutive_failures = 5
+
+[ai]
+enabled = true
+models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+timeout_seconds = 45
+max_news_per_symbol = 8
+
+[news]
+whitelist = ["中央社", "經濟日報", "工商時報", "鉅亨網", "Anue鉅亨", "經濟日報 udn", "工商時報 ctee"]
+lookback_days = 3
